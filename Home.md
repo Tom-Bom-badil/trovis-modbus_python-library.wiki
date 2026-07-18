@@ -1,34 +1,39 @@
-## Contributing / Branch Workflow
+At first - thanks for supporting this project, much appreciated!
 
-At first - thanks for helping with this project, much appreciated!
+To keep things clean and avoid chaos, please follow this simple branch workflow if you want help us developing the integration further.
 
-To keep things clean and avoid chaos, please follow this simple branch workflow:
+## Branch structure
 
 <br/>
 
 ```mermaid
-flowchart TB
-    main[":main<br/>Current release<br/><red>Locked branch!</red>"]
-    develop[":develop<br/>Central mergepoint<br/>Beta code"]
 
-    develop_tom[":develop_tom<br/>working branch<br/>my changes here"]
-    develop_wertzui[":develop_wertzui<br/>working branch<br/>changes here"]
-    develop_someone[":develop_someone<br/>working branch<br/>changes here"]
-    develop_you[":develop_you<br/>working branch<br/>your changes here"]
+    %%{init: {"themeCSS": ".edgeLabel, .edgeLabel p { font-size: 12px !important; line-height: 1.2 !important; background-color: transparent !important; } .labelBkg { background-color: transparent !important; } .edgeLabel rect { fill: transparent !important; opacity: 0 !important; }"}}%%
+
+    flowchart TB
+
+    main[":main<br/>Holds current release<br/><red>Locked - *NO* PR's!</red>"]
+    develop[":develop<br/>Central mergepoint<br/>Fork from here"]
 
     main ~~~ develop
-    develop -.->|PR's only accepted<br/>from develop| main
+    develop -.->|New release version:<br/>FF merge only.| main
+
+    develop_tom[":develop_tom<br/>working branch<br/>my changes go here"]
+    develop_you[":your_branch_name<br/>create it from :develop<br/>your changes go here"]
+    develop_someone[":develop_someone<br/>working branch<br/>changes go here"]
+    develop_sometwo[":develop_sometwo<br/>working branch<br/>changes go here"]
 
     develop <-.->|FF merge| develop_tom
-    develop <-.->|PR's| develop_wertzui
-    develop <-.->|PR's| develop_someone
     develop <-.->|Your PR's| develop_you
+    develop <-.->|PR's| develop_someone
+    develop <-.->|PR's| develop_sometwo
+
+
 
     style main stroke:red,color:red
-    style develop_you stroke:green,color:green
+    style develop stroke:green,color:green
+    style develop_you stroke:green,color:green 
 ```
-
-<br/>
 
 ## Contributions: Step-by-step
 
