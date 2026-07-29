@@ -2,7 +2,7 @@
 
 <br/>
 
-<img width="100%" alt="SAMSON TROVIS controllers" src="https://github.com/user-attachments/assets/2afe0be0-614a-4dbd-9fdc-4132434ffd36" />
+<img width="100%" alt="SAMSON TROVIS controllers" src="images/cover_pic.png" />
 
 <br/>`trovis-modbus` is a controller-specific, transport-agnostic Python library for reading from and writing to SAMSON TROVIS 557x heating and district heating controllers over Modbus, including compatible OEM variants.
 
