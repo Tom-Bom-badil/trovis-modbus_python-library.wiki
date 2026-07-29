@@ -1,11 +1,14 @@
+<br/>
 
-<img width="100%" alt="23fe4ace-e96b-462c-ae9d-6f26b49701f3" src="https://github.com/user-attachments/assets/2afe0be0-614a-4dbd-9fdc-4132434ffd36" />
+<img width="100%" alt="SAMSON TROVIS controllers" src="https://github.com/user-attachments/assets/2afe0be0-614a-4dbd-9fdc-4132434ffd36" />
 
+<br/>`trovis-modbus` is a controller-specific, transport-agnostic Python library for reading from and writing to SAMSON TROVIS 557x heating and district heating controllers over Modbus, including compatible OEM variants.
 
-`trovis-modbus` is the controller-specific, backend-neutral Python library for reading and writing SAMSON TROVIS 557x heating and district-heating controllers over Modbus (including compatible OEM models). It was primarily written to cover the needs of a Home Assistant integration (see [`trovis-modbus-hass`](https://github.com/Tom-Bom-badil/trovis-modbus-hass)); however, it can also be used by any other (home) automation systems.
+The library was developed primarily as the backend for the Home Assistant integration [`trovis-modbus-hass`](https://github.com/Tom-Bom-badil/trovis-modbus-hass). As it is independent of Home Assistant, however, it can also be used by other Python applications and automation platforms.
 
-> [!NOTE]
-> The library does not create or own a Modbus transport. It receives a `modbus_connection.ModbusUnit` from the calling application.
+`trovis-modbus` does not create or manage the Modbus transport itself. Instead, the calling application provides a `modbus_connection.ModbusUnit`, which the library uses to communicate with the controller.
+
+Based on the detected controller model, the selected hydronic system, the configured sensor and input assignments, the enabled functions, and the controller parameters, the library determines which registers and coils are valid for the actual installation. It then exposes these data points, together with their metadata and read/write capabilities, to the calling application.
 
 ## Documentation map
 
