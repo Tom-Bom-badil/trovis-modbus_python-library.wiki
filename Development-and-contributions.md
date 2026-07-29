@@ -1,6 +1,94 @@
-This page documents the local development environment, test scripts, branch
-structure, external contribution workflow, continuous integration, and release
-process.
+At first - thanks for supporting this project, much appreciated! To keep things clean and avoid chaos, please follow this simple branch workflow if you want help us developing the integration further.
+
+## Branch structure
+
+<br/>
+
+```mermaid
+
+    %%{init: {"themeCSS": ".edgeLabel, .edgeLabel p { font-size: 12px !important; line-height: 1.2 !important; background-color: transparent !important; } .labelBkg { background-color: transparent !important; } .edgeLabel rect { fill: transparent !important; opacity: 0 !important; }"}}%%
+
+    flowchart TB
+
+    main[":main<br/>Holds current release<br/><red>Locked - *NO* PR's!</red>"]
+    develop[":develop<br/>Central mergepoint<br/>Fork from here"]
+
+    main ~~~ develop
+    develop -.->|New release version:<br/>FF merge only.| main
+
+    develop_tom[":develop_tom<br/>working branch<br/>my changes go here"]
+    develop_you[":your_branch_name<br/>create it from :develop<br/>your changes go here"]
+    develop_someone[":develop_someone<br/>working branch<br/>changes go here"]
+    develop_sometwo[":develop_sometwo<br/>working branch<br/>changes go here"]
+
+    develop <-.->|FF merge| develop_tom
+    develop <-.->|Your PR's| develop_you
+    develop <-.->|PR's| develop_someone
+    develop <-.->|PR's| develop_sometwo
+
+
+
+    style main stroke:red,color:red
+    style develop stroke:green,color:green
+    style develop_you stroke:green,color:green 
+```
+
+
+### `develop_tom`
+
+- personal maintainer working branch,
+- frequent local changes,
+- no automatic CI required on every push,
+- incomplete work may exist temporarily,
+- local checks are run manually when a coherent block is ready.
+
+### `develop`
+
+- shared integration and beta branch,
+- automatic CI runs on pushes and pull requests,
+- external pull requests must target this branch,
+- accepted maintainer work is integrated here,
+- should remain releasable after successful checks.
+
+### `main`
+
+- current release branch,
+- protected by repository rules,
+- only the repository's local `develop` branch may be the source of a pull
+  request,
+- direct pushes and force pushes should be blocked,
+- releases are created from this branch.
+
+
+## Contributions: Step-by-step
+
+- **Fork this repository first**<br/>
+  Please fork the repository and do your work in your own copy.
+
+- **Create your own working branch**<br/>
+  Create your branch based on `develop` (select develop branch, then create your own working branch from it).
+
+      git checkout develop
+      git pull
+      git checkout -b develop_yourname
+
+- **Keep your branch up to date**<br/>
+  Before opening or updating a PR, please sync your branch with the latest `develop`.
+
+- **Always create your pull request against `develop`**<br/>
+  All new features, fixes and experiments must go into `develop` first. The `main` branch is configured to auto-reject direct PR's.
+
+- **Please enable editable pull requests**<br/>
+  When opening the PR, keep **Allow edits by maintainers** enabled. This makes it much easier to help with small fixes, cleanup or merge conflicts.
+
+- **Keep your branch focused**<br/>
+  One topic per pull request is much easier to review than one huge mixed change.
+
+- **Short description helps a lot**<br/>
+  Please briefly describe what you changed, why you changed it, and whether you already tested it.
+
+**And again: Thank you for contributing!!!**
+
 
 ## Development requirements
 
@@ -124,47 +212,6 @@ PYTHON_BIN=/path/to/python script/libtest.sh
 This local setup is useful for coordinated development. GitHub CI intentionally
 installs the package normally and verifies compatibility with the published
 `modbus-connection` dependency.
-
-## Branch structure
-
-The repository uses three main branches.
-
-```mermaid
-flowchart TB
-    MAIN["main<br/>Release branch"]
-    DEVELOP["develop<br/>Shared integration branch"]
-    WORK["develop_tom<br/>Maintainer working branch"]
-    CONTRIBUTORS["Contributor branches / forks"]
-
-    WORK --> DEVELOP
-    CONTRIBUTORS --> DEVELOP
-    DEVELOP --> MAIN
-```
-
-### `develop_tom`
-
-- personal maintainer working branch,
-- frequent local changes,
-- no automatic CI required on every push,
-- incomplete work may exist temporarily,
-- local checks are run manually when a coherent block is ready.
-
-### `develop`
-
-- shared integration and beta branch,
-- automatic CI runs on pushes and pull requests,
-- external pull requests must target this branch,
-- accepted maintainer work is integrated here,
-- should remain releasable after successful checks.
-
-### `main`
-
-- current release branch,
-- protected by repository rules,
-- only the repository's local `develop` branch may be the source of a pull
-  request,
-- direct pushes and force pushes should be blocked,
-- releases are created from this branch.
 
 ## Recommended maintainer sequence
 
