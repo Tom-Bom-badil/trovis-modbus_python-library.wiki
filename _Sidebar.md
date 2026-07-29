@@ -1,4 +1,4 @@
-## trovis-modbus Python library
+## List of contents
 
 - [[Home]]
 - [[Architecture and scope|Architecture-and-Scope]]
