@@ -3,7 +3,7 @@
 - [[Home]]
 - [[Architecture and scope|Architecture-and-Scope]]
 - [[Controller profiles and hydronic model|Controller-Profiles-and-Hydronic-Model]]
-- [[Datapoints, reading, and writing|Datapoints-Reading-and-Writing]]
+- [[Datapoints, reading, and writing|Datapoints,-reading,-and-writing]]
 - [[Usage and examples|Usage-and-Examples]]
 - [[Development and contributions|Development-and-Contributions]]
 - [[Current limits and planned work|Current-Limits-and-Planned-Work]]
