@@ -2,6 +2,8 @@
 
 <img width="100%" alt="SAMSON TROVIS controllers" src="images/trovis-lib-pic.png" />
 
+<br/>
+
 # `trovis-modbus` Wiki
 
 This project as a whole (library + HA integration) provides a practical control and monitoring model for the majority of the TROVIS functions.
