@@ -9,7 +9,7 @@
 
 Based on the detected controller model, the configured hydraulic system, the sensor and input assignments, and enabled functions and controller parameters, the library determines which registers and coils are valid for the actual installation. It then exposes these data points, together with their metadata and read/write capabilities.
 
-`trovis-modbus` also offers extended functions, such as automatic calculation of the heating curves for all circuits (based on the parameters set in the controller), validation of reads and writes, or providing an overall indicator for the overall controller status.
+`trovis-modbus` also offers extended functions, such as automatic calculation of the heating curves for all circuits (based on the parameters set in the controller), validation of reads and writes, or providing an indicator for the overall controller status.
 
 ## Project scope
 
