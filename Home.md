@@ -2,15 +2,17 @@
 
 <br/>
 
-<img width="100%" alt="SAMSON TROVIS controllers" src="images/cover_pic.png" />
+<img width="100%" alt="SAMSON TROVIS controllers" src="images/trovis-lib-pic.png" />
 
-<br/>`trovis-modbus` is a transport-agnostic Python library for reading from and writing to SAMSON TROVIS 557x (and compatible OEM variants) heating and district heating controllers over Modbus.
+<br/>`trovis-modbus` is a transport-independent Python library for communicating with SAMSON TROVIS 557x heating controllers and compatible OEM variants over Modbus.
 
-The library was developed primarily as the backend for the corresponding Home Assistant integration [`trovis-modbus-hass`](https://github.com/Tom-Bom-badil/trovis-modbus-hass). As it is independent of Home Assistant, however, it can also be used by other Python applications and (home) automation platforms.
+The library was developed primarily as the backend for the corresponding Home Assistant integration [`trovis-modbus-hass`](https://github.com/Tom-Bom-badil/trovis-modbus-hass). But as it is kept independent of Home Assistant, it can also be used by other Python applications and projects.
 
-`trovis-modbus` does not create or manage the Modbus transport itself. Instead, the calling application provides a `modbus_connection.ModbusUnit`, which the library uses to communicate with the controller.
+`trovis-modbus` does not create or manage the Modbus transport itself. Instead, the calling application provides a `modbus_connection.ModbusUnit`, which the library uses to communicate with the physical controller.
 
-Based on the detected controller model, the selected hydraulic system, the configured sensor and input assignments, the enabled functions, and the controller parameters, the library determines which registers and coils are valid for the actual installation. It then exposes these data points, together with their metadata and read/write capabilities, to the calling application.
+Based on the detected controller model, the configured hydraulic system, the sensor and input assignments, and enabled functions and controller parameters, the library determines which registers and coils are valid for the actual installation. It then exposes these data points, together with their metadata and read/write capabilities.
+
+`trovis-modbus` also offers extended functions, such as automatic calculation of the heating curves for all circuits (based on the parameters set in the controller), validation of reads and writes, or providing an overall indicator for the overall controller status.
 
 ## Project scope
 
@@ -18,7 +20,7 @@ The project as a whole (library + HA integration) provides a practical control a
 
 It is intended for automatic device discovery, operational monitoring, and occasional fine adjustment of already commissioned heating systems.
 
-It does not attempt to reproduce every controller menu, parameter level, special function, register or coil (there are thousands of them). It is also not meant as initial commissioning tool for a new heating system; use the stand-alone SAMSON TrovisView Windows application instead (you can download it for free from the SAMSON Web page).
+It does not attempt to reproduce every single controller menu, parameter level, special function, register or coil (there are thousands of them). It is also not meant as initial commissioning tool for new heating systems; for this, please use SAMSON's TrovisView Windows application instead (you can download it for free from the SAMSON Web page).
 
 ## Documentation map
 
@@ -39,7 +41,3 @@ It does not attempt to reproduce every controller menu, parameter level, special
 - Integrations that create entities or user interfaces should also read
   [Datapoints, reading, and writing](Datapoints-Reading-and-Writing), especially
   the metadata and write-safety sections.
-
-## Documentation policy
-
-The README remains intentionally short and release-independent. Detailed or changeable information belongs in this wiki, while release-specific changes belong in the GitHub release notes.
