@@ -8,31 +8,50 @@ To keep things clean and avoid chaos, please follow this simple branch workflow 
 
 ```mermaid
 
-    %%{init: {"themeCSS": ".nodeLabel, .nodeLabel p, .edgeLabel, .edgeLabel p { font-size: 12px !important; line-height: 1.2 !important; background-color: transparent !important; } .labelBkg { background-color: transparent !important; } .edgeLabel rect { fill: transparent !important; opacity: 0 !important; } "}}%%
+    %%{init: {"themeCSS": ".nodeLabel, .nodeLabel p, .edgeLabel, .edgeLabel p { font-size: 10px !important; line-height: 1.2 !important; background-color: transparent !important; } .labelBkg { background-color: transparent !important; } .edgeLabel rect { fill: transparent !important; opacity: 0 !important; } "}}%%
 
     flowchart TB
 
-    main[":main<br/>Holds current release<br/><red>Locked - *NO* PR's!</red>"]
-    develop[":develop<br/>Central mergepoint<br/>Fork from here"]
+    main["<b>:main branch</b>
+    Holds current release
+    Locked - *NO* PR's!"]
+
+    develop["<b>:develop branch</b>
+    central mergepoint,
+    development + beta code
+    Fork from here!"]
 
     main ~~~ develop
-    develop -.->|New release version:<br/>FF merge only.| main
+    develop -.->|New release only:<br/>Fast Forward merging.| main
 
-    develop_tom[":develop_tom<br/>working branch<br/>my changes go here"]
-    develop_you[":your_branch_name<br/>create it from :develop<br/>your changes go here"]
-    develop_someone[":develop_someone<br/>working branch<br/>changes go here"]
-    develop_sometwo[":develop_sometwo<br/>working branch<br/>changes go here"]
+    develop_tom[":develop_tom
+    working branch
 
-    develop <-.->|FF merge| develop_tom
+    my changes go here"]
+
+    develop_you["<b>:develop_you</b>
+    your working branch
+    (made from :develop)
+    → your changes here ←"]
+
+    develop_someone[":develop_someone
+    working branch
+
+    their changes go here"]
+
+    develop_sometwo[":develop_sometwo
+    working branch
+
+    their changes go here"]
+
+    develop <-.->|My changes| develop_tom
     develop <-.->|Your PR's| develop_you
-    develop <-.->|PR's| develop_someone
-    develop <-.->|PR's| develop_sometwo
-
-
+    develop <-.->|Their PR's| develop_someone
+    develop <-.->|Their PR's| develop_sometwo
 
     style main stroke:red,color:red
     style develop stroke:green,color:green
-    style develop_you stroke:green,color:green 
+    style develop_you stroke:green,color:green
 ```
 
 ## Contributions: Step-by-step
